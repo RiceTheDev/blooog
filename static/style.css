@@ -112,3 +112,111 @@ body {
     margin-top: 7px;
 }
 
+.guestbook {
+    margin: 0 15px 25px 15px;
+}
+
+.guestbook p {
+    padding: 0;
+}
+
+.guestbook input,
+.guestbook textarea {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 14px;
+    border: 1px solid #aabed2;
+    background-color: #ffffff;
+    padding: 5px;
+}
+
+.guestbook input {
+    width: 220px;
+}
+
+.guestbook textarea {
+    width: 90%;
+    height: 60px;
+}
+
+.guestbook button {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    padding: 5px 12px;
+    border: 1px solid #aabed2;
+    background-color: #dce7f2;
+    color: #000000;
+}
+
+.guestbook-entry {
+    margin: 15px;
+    padding: 10px;
+    border: 1px solid #d4e2ef;
+    background-color: #ffffff;
+}
+
+.guestbook-entry p {
+    padding: 0;
+    margin: 7px 0 0 0;
+}
+
+.guestbook-entry small {
+    display: block;
+    color: #666666;
+    margin-top: 2px;
+}
+
+.comments {
+    margin: 0 15px 20px 15px;
+}
+
+.comments form {
+    margin-bottom: 15px;
+}
+
+.comments p {
+    padding: 0;
+    margin: 6px 0;
+}
+
+.comments input,
+.comments textarea {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 13px;
+    border: 1px solid #b8c9d9;
+    padding: 4px;
+}
+
+.comments input[type="text"] {
+    width: 160px;
+}
+
+.comments textarea {
+    width: 75%;
+    height: 45px;
+}
+
+.comments input[type="submit"] {
+    background: #dce7f2;
+    cursor: pointer;
+}
+
+.comment {
+    margin: 8px 0;
+    padding: 8px 10px;
+    background: #edf3f9;
+    border: 1px solid #d4e2ef;
+}
+
+.comment strong {
+    font-size: 13px;
+}
+
+.comment small {
+    color: #777;
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+.comment p {
+    margin: 5px 0 0 0;
+    font-size: 13px;
+}
