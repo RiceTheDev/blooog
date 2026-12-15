@@ -1,0 +1,48 @@
+
+name: update website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DEPLOY_TOKEN }}
+
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: install dependencies
+        run: pip install -r bloggen/requirements.txt
+
+      - name: generate website
+        run: python bloggen/main.py
+
+      - name: commit generated files
+        run: |
+          git config user.name "raice-bot"
+          git config user.email "actions@users.noreply.github.com"
+
+          git add -- index.html posts/ rss.xml sitemap.xml
+
+          if git diff --cached --quiet; then
+            echo "no generated changes"
+            exit 0
+          fi
+
+          git commit -m "chore(workflow): update generated website"
+          git push origin HEAD:master
