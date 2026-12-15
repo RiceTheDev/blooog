@@ -1,9 +1,12 @@
+from requests.models import Response
+import requests
 import os
 import markdown
 import frontmatter
 from datetime import datetime
 import config
 import html
+import utils
 
 def _as_list(value):
     if value is None:
@@ -104,9 +107,48 @@ def generate_html_from_markdown(posts):
         )
         temp = temp.replace("<!--ARTICLE_TAGS-->", article_tags.rstrip())
 
+        comment_list = []
 
+        temp = temp.replace("<POST_SLUG>", html.escape(utils.slugify(post["title"])))
+        temp = temp.replace("<GUESTBOOK_URL>", html.escape(config.GUESTBOOK_URL + "/submit"))
+        
+        # fill comments
+        try:
+            slug = utils.slugify(post["title"])
+
+            req = requests.get(
+                config.GUESTBOOK_URL + f"/comments?post={slug}",
+                timeout=10
+            )
+            req.raise_for_status()
+            comments = req.json()
+
+            if len(comments) == 0:
+                temp = temp.replace("<!--COMMENTS-->", """<div class="comment"> <p>no comments yet... maybe write one?</p> </div>""")
+
+            else:
+                for comment in comments:
+                    username = html.escape(comment["name"])
+
+                    date = comment["date"]
+                    pretty_date = datetime.strptime(date, "%Y-%m-%d %H:%M:%S").strftime("%B %-d, %Y")
+
+                    message = html.escape(comment["message"])
+
+                    comment_temp = config.COMMENT_TEMPLATE
+                    comment_temp = comment_temp.replace("<USERNAME>", html.escape(username))
+                    comment_temp = comment_temp.replace("<DATE>", html.escape(pretty_date))
+                    comment_temp = comment_temp.replace("<MESSAGE>", html.escape(message))
+
+                    comment_list.append(comment_temp)
+
+                temp = temp.replace("<!--COMMENTS-->", "".join(comment_list))
+        except Exception as e:
+            print(f"ERROR: couldn\'t fetch comments! e: {e}")
+            temp = temp.replace("<!--COMMENTS-->", """<div class="comment"> <p>no comments yet... maybe write one?</p> </div>""")
 
         open(os.path.join(config.OUT_POST_PATH, post["path"].replace(".md", ".html")), "w+").write(temp)
+        print(f"generated post {post['path'].replace('.md', '')} at " + os.path.join(config.OUT_POST_PATH, post["path"].replace(".md", "")))
 
 
 def generate_sitemap(posts):
