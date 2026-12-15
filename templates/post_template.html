@@ -83,6 +83,31 @@
             <!--CONTENT-->
         </article>
 
+        <hr>
+
+        <h2>comments</h2>
+
+        <div class="comments">
+
+            <p>leave a comment!</p>
+
+            <form action="<GUESTBOOK_URL>" method="POST">
+                <input type="hidden" name="type" value="comment">
+                <input type="hidden" name="post" value="<POST_SLUG>">
+
+                <p><input type="text" name="name" maxlength="40" placeholder="your name" required></p>
+
+                <p><textarea name="message" maxlength="2000" placeholder="write a comment..." required></textarea></p>
+
+                <p><input type="submit" value="post comment"></p>
+            </form>
+
+            <hr>
+
+            <!--COMMENTS-->
+
+        </div>
+
     </div>
 
 </div>
