@@ -91,6 +91,36 @@
             <!--POSTS-->
         </div>
 
+        <hr>
+
+        <h2>guestbook</h2>
+
+        <div class="guestbook">
+
+            <p>
+                hey! leave a little message here :)
+            </p>
+
+            <form action="<GUESTBOOK_URL>" method="POST">
+
+                <input type="hidden" name="type" value="guestbook">
+
+                <p>name:<br><input type="text" name="name" maxlength="40"></p>
+
+                <p>message: <br> <textarea name="message"></textarea></p>
+
+                <p><button type="submit">sign guestbook</button></p>
+
+            </form>
+
+        </div>
+        
+        <hr>
+
+        <h2>messages</h2>
+
+        <!--GUESTBOOK_ENTRIES-->
+        
     </div>
 
 </div>
