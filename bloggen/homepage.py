@@ -1,6 +1,7 @@
 import config
 import html
-
+import requests
+from datetime import datetime
 
 def _home_url():
     return config.SITE_URL + "/"
@@ -15,6 +16,7 @@ def _og_image_url():
 
 def generate_homepage_from_posts(posts):
     html_posts = []
+    guest_posts = []
 
     template = open(config.HOME_TEMPLATE_PATH, "r").read()
 
@@ -44,6 +46,38 @@ def generate_homepage_from_posts(posts):
     template = template.replace("<TWITTER_DESCRIPTION>", html.escape(config.SITE_DESCRIPTION))
     template = template.replace("<TWITTER_IMAGE>", html.escape(_og_image_url()))
     template = template.replace("<RSS_URL>", html.escape(config.SITE_URL + "/" + config.RSS_PATH.replace("./", "")))
+
+    template = template.replace("<GUESTBOOK_URL>", html.escape(config.GUESTBOOK_URL + "/submit"))
+
+
+    # guestbook fill
+    try:
+        req = requests.get(config.GUESTBOOK_URL + "/guestbook", timeout=10)
+        req.raise_for_status()
+
+        guest_writes = req.json()
+
+        # if no writes
+        if len(guest_writes) == 0:
+            template = template.replace("<!--GUESTBOOK_ENTRIES-->", """<p>no messages yet!</p>""")
+        else:
+            for comment in guest_writes:
+                username = comment["name"]
+                date = comment["date"]
+                pretty_date = datetime.strptime(date, "%Y-%m-%d %H:%M:%S").strftime("%B %-d, %Y")
+                message = comment["message"]
+
+                temp = config.GUESTBOOK_TEMPLATE
+                temp = temp.replace("<USERNAME>", html.escape(username))
+                temp = temp.replace("<DATE>", html.escape(pretty_date))
+                temp = temp.replace("<MESSAGE>", html.escape(message))
+
+                guest_posts.append(temp)
+
+            template = template.replace("<!--GUESTBOOK_ENTRIES-->", "".join(guest_posts))
+    except Exception as e:
+        print(f"ERROR: couldn\'t fetch guestbook messages! {e}")
+        template = template.replace("<!--GUESTBOOK_ENTRIES-->", """<p>no messages yet!</p>""")
 
     open(config.OUT_HOME_PATH, "w+").write(template)
 
