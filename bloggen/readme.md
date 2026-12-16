@@ -1,5 +1,8 @@
 # bloggen
 
+> [!WARNING]
+> if you are going to put this in production, make sure to not publish the project root (index.html in ./), as the code can be read by simply https://coolwebsite.lol/bloggen/.env, which would be a BIG problem!
+
 bloggen is a tool for generating the main website page with posts and generate posts via markdown.
 
 ```bash
