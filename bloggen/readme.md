@@ -7,7 +7,7 @@ pip install -r requirements.txt
 ```
 
 ```bash
-cd .. # you need to be in the repo's root directory!!1!11
+cd .. # ! you need to be in the repo's root directory!!1!11
 python bloggen/main.py
 ```
 
@@ -51,3 +51,7 @@ bloggen now generates a few extra things to help with search engines and feeds:
 - an `rss.xml` feed
 
 you can edit site-wide info in [`bloggen/config.py`](config.py).
+
+## guestbook and post comments
+
+the guestbook api setup guide is on [`bloggen/guestbook.md`](guestbook.md)!
