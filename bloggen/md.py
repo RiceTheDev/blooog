@@ -69,7 +69,10 @@ def get_markdown_posts():
 
 def generate_html_from_markdown(posts):
     for post in posts:
-        md_html = markdown.markdown(post["content"])
+        md_html = markdown.markdown(
+            post["content"],
+            extensions=["nl2br", "fenced_code"]
+        )
 
         temp = open(config.POST_TEMPLATE_PATH, "r").read()
 
@@ -190,21 +193,24 @@ def generate_rss(posts):
 
     items = []
     for post in posts:
-        description = html.escape(post["description"])
+        url = _post_url(post)
+
+        content = post['content'].replace("]]>", "]]]]><![CDATA[>")
         items.append(
             f"    <item>\n"
             f"        <title>{html.escape(post['title'])}</title>\n"
-            f"        <link>{html.escape(_post_url(post))}</link>\n"
-            f"        <description>{description}</description>\n"
+            f"        <link>{html.escape(url)}</link>\n"
+            f"        <description>{html.escape(post['description'])}</description>\n"
+            f"        <content:encoded><![CDATA[{content}]]></content:encoded>\n"
             f"        <pubDate>{post['rfc822_date']}</pubDate>\n"
-            f"        <guid isPermaLink=\"true\">{html.escape(_post_url(post))}</guid>\n"
+            f"        <guid isPermaLink=\"true\">{html.escape(url)}</guid>\n"
             f"        {''.join(f'<category>{html.escape(tag)}</category>' for tag in post['tags'])}\n"
             f"    </item>"
         )
 
     rss = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0">\n'
+        '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
         '    <channel>\n'
         f"        <title>{html.escape(config.SITE_NAME)}</title>\n"
         f"        <link>{html.escape(config.SITE_URL + '/')}</link>\n"
@@ -218,5 +224,7 @@ def generate_rss(posts):
 
     # holy fuck i hate rss, too boring omfg
 
-    open(config.RSS_PATH, "w+").write(rss)
+    with open(config.RSS_PATH, "w", encoding="utf-8") as f:
+        f.write(rss)
+
     print(f"rss feed generated at {config.RSS_PATH}")
