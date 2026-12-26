@@ -1,15 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>raice&#x27;s space</title>
         <link>https://blog.raice.lol/</link>
         <description>my little personal blog about programming, emulation, old hardware, low level stuff and random thoughts</description>
         <language>en</language>
-        <lastBuildDate>Tue, 15 Dec 2026 03:28:59 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 26 Dec 2026 23:57:05 GMT</lastBuildDate>
+    <item>
+        <title>spam or advertising?</title>
+        <link>https://blog.raice.lol/posts/spam-or-advertising.html</link>
+        <description>a rant about spams and advertising on my blog</description>
+        <content:encoded><![CDATA[## wassup.
+lately i've been getting some *weird* comments on my website ever since i added guestbooks.
+
+at first, i thought it would be cool to add a form of communication for my 2.5 fans living in a india.
+
+but apparently thats an invitation for spam (and robert, dont forget about him).
+
+its been getting increasingly bizarre submissions. one guy decided to advertise his incredible mass-messaging service, offering millions of messages for only **59 american dollars**, *pretty* nice huh?
+
+and then there is RobertHob, our special guest tonight.
+
+this dude submitted 2 messages, saying:
+```
+RobertHob,
+Sveiki, aš norėjau sužinoti jūsų kainą.
+```
+and then about 8 hours later
+```
+RobertHob,
+Hæ, ég vildi vita verð þitt.
+```
+weird, right? (mind you that was 2am), i got curious and translated, one in lithuanian and another in icelandic saying quote `Hello, I wanted to know your price.`, my dude, what the FUCK are you talking about?
+
+why does roberthob wants to know my price? 
+
+price to what you might say? i guess we will never know... roberthob, if you are reading this, i'm interested in knowing what do you meant, thanks in advance.
+
+i don't know whether to be annoyed, impressed or slightly concerned about whatever bot or robert has decided that raice.lol is a promising business or ad space.
+
+after all, this is just crawlers and this new ai sophisticated tech, we can't get rid of them, even with robots.txt, no_llm.txt, cloudflare blocking, etc... fucking clankers!
+
+as always, thanks for reading, if you have any suggestion, i will gladly take it.]]></content:encoded>
+        <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+        <guid isPermaLink="true">https://blog.raice.lol/posts/spam-or-advertising.html</guid>
+        <category>spam</category><category>crawlers</category><category>blog</category>
+    </item>
     <item>
         <title>hello world!</title>
         <link>https://blog.raice.lol/posts/hello-world.html</link>
         <description>first post and introducing!</description>
+        <content:encoded><![CDATA[## heeeeeeey!
+
+so, my first post!!
+
+ive been wanting to start a little blog for quite a while, i did like 3 iterations of designs to find something i liked, i ended up going for a late 2000s-ish theme, with my main priority being compatibility with old browsers.
+
+after thinking about it for a while, i got an idea: a markdown-based static blog with a python generator, so i can stay compatible, just run the python script to generate everything, and commit it! after some testing, it went pretty well on old browsers, here are the results
+
+<img width="512" height="406" alt="firefox" src="/assets/posts/firefox.png" />
+
+firefox 1.0 on the main page (minor bugs)
+
+<img width="512" height="347" alt="chrome" src="/assets/posts/chrome.png" />
+
+chrome 15.0.874 on the main page
+
+so here we are. there's not much else to talk about for now. i plan on making more posts about my projects, or just random thoughts that come to mind.
+
+as always, my projects are on github if you want to see my code (dont recommend it tho). [link to the repository](https://github.com/RiceTheDev/blooog)
+
+thanks for reading, till the next post!
+
+---
+
+*last updated: august 29, 2026*]]></content:encoded>
         <pubDate>Sat, 29 Aug 2026 00:00:00 GMT</pubDate>
         <guid isPermaLink="true">https://blog.raice.lol/posts/hello-world.html</guid>
         <category>meta</category><category>blog</category><category>old browsers</category>
