@@ -92,6 +92,26 @@ body {
     border-top: 1px dotted #aaa;
 }
 
+.content pre {
+    margin: 10px 15px;
+    padding: 10px;
+    background-color: #edf3f9;
+    border: 1px solid #d4e2ef;
+}
+
+.content pre code {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.content p code {
+    font-family: monospace;
+    font-size: 14px;
+    background-color: #edf3f9;
+    border: 1px solid #d4e2ef;
+    padding: 1px 3px;
+}
+
 .post {
     margin: 0 15px 20px 15px;
 }
