@@ -195,7 +195,10 @@ def generate_rss(posts):
     for post in posts:
         url = _post_url(post)
 
-        content = post['content'].replace("]]>", "]]]]><![CDATA[>")
+        content = markdown.markdown(
+            (post['content']).replace("]]>", "]]]]><![CDATA[>"),
+            extensions=["nl2br", "fenced_code"]
+        )
         items.append(
             f"    <item>\n"
             f"        <title>{html.escape(post['title'])}</title>\n"
